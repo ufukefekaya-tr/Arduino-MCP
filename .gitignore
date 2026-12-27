@@ -7,3 +7,8 @@ Thumbs.db
 .vscode/
 dist/*.zip
 .pytest_cache/
+
+# Yerel benzetim ve Arduino CLI çıktıları
+/dogrulama/node_modules/
+/derleme/
+/ornekler/*/sketch.yaml
