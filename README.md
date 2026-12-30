@@ -1,4 +1,18 @@
-# Arduino için MCP · Türkçe başlangıç rehberi
+# Arduino ve ESP32 için MCP · Türkçe kurulum rehberi
+
+Projenizin dosyasına göre başlayın. İki sunucuyu aynı istemciye ekleyebilir veya yalnızca ihtiyacınız olanı kurabilirsiniz.
+
+| Elimde ne var? | Sunucu | İlk kontrol |
+|---|---|---|
+| Arduino Uno için `.ino` | [Arduino IDE MCP 0.24.1](#kurulum) | `check_sketch` ile derleyin, [yerel testte](#yerel-test) `UNO_OK` arayın. |
+| Klasik ESP32 için `.ino` | [Aynı Arduino MCP ve ESP32 çekirdeği](rehber/ESP32_MCP.md#arduino-ile-esp32) | [Esp32Seri](ornekler/Esp32Seri/Esp32Seri.ino) örneğini `esp32:esp32:esp32` için derleyin. |
+| ESP-IDF projesi, `CMakeLists.txt` ve `main/` | [Espressif ESP-IDF MCP v6.1.1](rehber/ESP32_MCP.md#esp-idf-kurulumu) | Geçici bir proje oluşturup `build_project` ile derleyin. |
+
+**[İki sunucuyu aynı istemciye ekleyin](rehber/ESP32_MCP.md#ortak-kurulum)** · [ESP32 testleri ve sınırları](rehber/ESP32_MCP.md#testler)
+
+Bu depoda Arduino sunucusunun kaynak kodu bulunur. ESP-IDF sunucusu Espressif’in kendi SDK’sı ile ayrıca kurulur. Aşağıdaki başlangıç adımları Uno içindir.
+
+## Arduino Uno ile ilk deneme
 
 Bir Uno programını yapay zekâya derletin, pinleri kontrol edin ve kartınız yoksa çıktıyı bilgisayarınızda sınayın. İlk örnekte kartın üzerindeki LED üç kez yanıp sönüyor ve seri bağlantıdan `UNO_OK` geliyor. Harici devre gerekmiyor.
 
@@ -89,7 +103,7 @@ Windows üzerinde yerel AVR simülasyonu için [Duino Ride v0.4.0](https://githu
 
 > Duino Ride sunucusunda sim_start ile ornekler/IlkDeneme klasörünün tam yolunu kullan. Oturum adı deneme, fqbn arduino:avr:uno olsun. sim_run ile 2500 ms ilerlet. sim_get_serial ile UNO_OK metnini kontrol et. sim_get_state ile D13 değişimlerini göster ve sim_stop ile oturumu kapat.
 
-Bu sürüm Uno, Nano, Mega ve belirli AVR kartlarını destekler. ESP32 için aşağıdaki Wokwi seçeneğini inceleyin. [Duino Ride araçları ve sınırları](https://github.com/Therecalloftheonion/Duino-Ride/blob/v0.4.0/docs/mcp.md).
+Bu sürüm Uno, Nano, Mega ve belirli AVR kartlarını destekler. ESP32 için [Wokwi seri monitör örneğini](rehber/ESP32_MCP.md#wokwi) inceleyin. [Duino Ride araçları ve sınırları](https://github.com/Therecalloftheonion/Duino-Ride/blob/v0.4.0/docs/mcp.md).
 
 ## Wokwi
 
@@ -117,4 +131,6 @@ Bu sürüm Uno, Nano, Mega ve belirli AVR kartlarını destekler. ESP32 için a�
 
 [Duino Ride](https://github.com/Therecalloftheonion/Duino-Ride) AGPL-3.0-or-later, [Wokwi CLI](https://github.com/wokwi/wokwi-cli) MIT lisanslı ayrı projelerdir. Kodları bu depoya dahil edilmemiştir. Wokwi hizmet koşulları ayrıca geçerlidir.
 
-Arduino® bir Arduino S.r.l. ticari markasıdır. Bu bağımsız rehber Arduino, Duino Ride veya Wokwi tarafından yayımlanmamıştır ve bu kuruluşların onayı anlamına gelmez. [Arduino marka kuralları](https://www.arduino.cc/en/trademark/).
+[ESP-IDF MCP](https://github.com/espressif/esp-idf/blob/v6.1.1/tools/idf_py_actions/mcp_ext.py) Espressif Systems tarafından Apache-2.0 lisansıyla sunulur. [ESP32 kaynakları ve lisans ayrımı](rehber/ESP32_MCP.md#kaynaklar). ESP-IDF ve Arduino-ESP32 bu depoda dağıtılmaz.
+
+Arduino® bir Arduino S.r.l. ticari markasıdır. Bu bağımsız rehber Arduino, Espressif, Duino Ride veya Wokwi tarafından yayımlanmamıştır ve bu kuruluşların onayı anlamına gelmez. [Arduino marka kuralları](https://www.arduino.cc/en/trademark/).
